@@ -93,12 +93,15 @@ def is_valid(x):
         return False
 
 
-def make_result(root, iterations, steps, status):
+def create_result(problem, root, iterations, steps, status):
 
-    try:
-        residual = abs(f(steps_problem[0], root))
-    except (NameError, TypeError, ValueError, OverflowError):
-        residual = None
+    residual = None
+    
+    if root is not None and is_valid(root):
+        try:
+            residual = abs(f(problem, root))
+        except (ValueError, OverflowError, TypeError):
+            residual = None
 
     return {
         "root": root,
